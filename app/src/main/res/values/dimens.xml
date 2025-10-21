@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="register_top">15dp</dimen>
+    <dimen name="margin_all">20dp</dimen>
+</resources>

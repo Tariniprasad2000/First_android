@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Demo App</string>
+    <string name="register_title">Register</string>
+    <string name="register_name">Enter your name</string>
+    <string name="register_password">Enter your password</string>
+    <string name="register_email">Enter your mail id</string>
+    <string name="register_gender">Gender :</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_female">Female</string>
+    <string name="login_text">Already has account? login</string>
+
+    <!--    login-->
+
+    <string name="login_title">Login</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="register_text">Register New account</string>
+    <!--Home-->
+    <string name="welcome_home">Welcome Home</string>
+
+    <!--    bottom navigation-->
+    <string name="home">Home</string>
+    <string name="setting">Setting</string>
+    <string name="profile">Profile</string>
+
+    <string name="home_fragment_text">Home Fragment</string>
+    <string name="profile_fragment_text">Profile Fragment</string>
+    <string name="setting_fragment_text">Setting Fragment</string>
+
+
+</resources>
