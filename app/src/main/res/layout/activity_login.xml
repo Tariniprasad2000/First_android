@@ -5,83 +5,88 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#82DBC7"
-    android:paddingHorizontal="28dp"
-    android:paddingTop="40dp"
-    android:paddingBottom="28dp"
+    android:background="#70E1F5"
     tools:context=".LoginActivity">
 
-    <TextView
-        android:id="@+id/login_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:text="@string/login_title"
-        android:textColor="#0D47A1"
-        android:textSize="34sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <EditText
-        android:id="@+id/login_email"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:autofillHints="emailAddress"
-        android:background="#FFFFFF"
-        android:hint="@string/login_email"
-        android:inputType="textEmailAddress"
-        android:padding="14dp"
-        android:textColor="#0D47A1"
-        android:textSize="16sp"
-        android:layout_marginStart="@dimen/margin_all"
-        android:layout_marginEnd="@dimen/margin_all"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/login_title" />
-
-    <!-- Password -->
-    <EditText
-        android:id="@+id/login_password"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:autofillHints="password"
-        android:background="#FFFFFF"
-        android:hint="@string/login_password"
-        android:inputType="textPassword"
-        android:padding="14dp"
-        android:textColor="#0D47A1"
-        android:textSize="16sp"
-        android:layout_marginStart="@dimen/margin_all"
-        android:layout_marginEnd="@dimen/margin_all"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/login_email" />
-    <Button
-        android:id="@+id/login_button"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="36dp"
-        android:layout_marginBottom="20dp"
-        android:backgroundTint="#1565C0"
-        android:text="@string/login_title"
-        android:textSize="18sp"
-        android:layout_marginStart="@dimen/margin_all"
-        android:layout_marginEnd="@dimen/margin_all"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/login_password" />
-    <Button
-        android:id="@+id/register_switch"
+    <ScrollView
+        android:id="@+id/login_scroll"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:text="@string/register_text"
-        android:layout_marginStart="@dimen/margin_all"
-        android:layout_marginEnd="@dimen/margin_all"
-        app:layout_constraintTop_toBottomOf="@id/login_button" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="150dp">
+
+            <TextView
+                android:id="@+id/login_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="30dp"
+                android:shadowColor="#66000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="6"
+                android:text="@string/login_title"
+                android:textColor="#FFFFFF"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/login_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:autofillHints="emailAddress"
+                android:background="@drawable/edittext_bg"
+                android:hint="@string/login_email"
+                android:inputType="textEmailAddress"
+                android:padding="14dp"
+                android:textColor="#0D47A1"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/login_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:autofillHints="password"
+                android:background="@drawable/edittext_bg"
+                android:hint="@string/login_password"
+                android:inputType="textPassword"
+                android:padding="14dp"
+                android:textColor="#0D47A1"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/login_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
+                android:backgroundTint="#0072FF"
+                android:elevation="6dp"
+                android:text="@string/login_title"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/register_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#F9D423"
+                android:elevation="4dp"
+                android:text="@string/register_text"
+                android:textColor="#0D47A1" />
+
+        </LinearLayout>
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

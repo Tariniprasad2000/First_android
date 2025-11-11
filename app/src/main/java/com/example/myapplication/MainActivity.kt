@@ -10,6 +10,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.content.edit
+
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,6 +24,7 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val sharedPref = getSharedPreferences("user_data", MODE_PRIVATE)
 
         val loginSwitch = findViewById<Button>(R.id.login_switch)
         val registerName = findViewById<EditText>(R.id.register_name)
@@ -39,22 +42,22 @@ class MainActivity : AppCompatActivity() {
             when {
                 username.isEmpty() -> {
                     Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show()
-                    registerName.error="Please enter your name"
+                    registerName.error = "Please enter your name"
                 }
 
                 email.isEmpty() -> {
                     Toast.makeText(this, "Please enter your email", Toast.LENGTH_SHORT).show()
-                    registerEmail.error="Please enter your email"
+                    registerEmail.error = "Please enter your email"
                 }
 
                 !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
                     Toast.makeText(this, "Enter a valid email address", Toast.LENGTH_SHORT).show()
-                    registerEmail.error="Enter a valid email address"
+                    registerEmail.error = "Enter a valid email address"
                 }
 
                 password.isEmpty() -> {
                     Toast.makeText(this, "Please enter your password", Toast.LENGTH_SHORT).show()
-                    registerPassword.error="Please enter your password"
+                    registerPassword.error = "Please enter your password"
                 }
 
                 password.length < 6 -> {
@@ -63,7 +66,7 @@ class MainActivity : AppCompatActivity() {
                         "Password must be  6 characters",
                         Toast.LENGTH_SHORT
                     ).show()
-                    registerPassword.error="Password must be  6 characters"
+                    registerPassword.error = "Password must be  6 characters"
 
                 }
 
@@ -72,9 +75,17 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 else -> {
+                    sharedPref.edit {
+                        putString("username", username)
+                        putString("email", email)
+                        putString("password", password)
+                        putBoolean("isLoggedIn", false)
+                    }
+
                     Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this, LoginActivity::class.java)
                     startActivity(intent)
+                    finish()
                 }
             }
         }

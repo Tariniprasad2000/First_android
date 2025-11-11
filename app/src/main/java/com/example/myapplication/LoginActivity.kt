@@ -8,6 +8,8 @@ import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Toast
+import androidx.core.content.edit
 
 class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,9 +48,21 @@ class LoginActivity : AppCompatActivity() {
             }
 
             if (isValid) {
-                val intent = Intent(this, HomeActivity::class.java)
-                startActivity(intent)
-                finish()
+                val sharedPref = getSharedPreferences("user_data", MODE_PRIVATE)
+                val savedEmail = sharedPref.getString("email", "")
+                val savedPassword = sharedPref.getString("password", "")
+                if (email == savedEmail && password == savedPassword) {
+                    Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
+
+                    sharedPref.edit {
+                        putBoolean("isLoggedIn", true)
+                    }
+                    val intent = Intent(this, HomeActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show()
+                }
             }
         }
         registerSwitch.setOnClickListener {
